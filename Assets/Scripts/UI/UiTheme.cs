@@ -51,11 +51,23 @@ namespace SunderedCrown.UI
         private static Sprite _panelSprite, _buttonSprite, _buttonHoverSprite, _buttonActiveSprite;
 
         /// <summary>The panel background as a 9-sliced Sprite, for uGUI Images.
-        /// Same art as the IMGUI skin uses, so the two HUDs cannot drift apart.</summary>
-        public static Sprite PanelSprite => _panelSprite ??= Slice9(Panel(Ink, InkLift, Gilt));
-        public static Sprite ButtonSprite => _buttonSprite ??= Slice9(Panel(BtnFill, Lift(BtnFill), Gilt));
-        public static Sprite ButtonHoverSprite => _buttonHoverSprite ??= Slice9(Panel(BtnHover, Lift(BtnHover), GiltBright));
-        public static Sprite ButtonActiveSprite => _buttonActiveSprite ??= Slice9(Panel(BtnActive, BtnActive, Gilt));
+        /// Same art as the IMGUI skin uses, so the two HUDs cannot drift apart.
+        /// <para>
+        /// Written as <c>!= null ? … : (… = …)</c> and NOT as <c>??=</c>. These are
+        /// <c>UnityEngine.Object</c>s, whose <c>==</c> is overloaded to report an
+        /// object whose native half has been destroyed as null. <c>??=</c> uses the
+        /// real C# null check, which does not see that — so after play mode exits
+        /// with domain reload disabled it would hand back a destroyed Sprite rather
+        /// than rebuild, and every uGUI panel in combat would render as nothing.
+        /// </para></summary>
+        public static Sprite PanelSprite =>
+            _panelSprite != null ? _panelSprite : (_panelSprite = Slice9(Panel(Ink, InkLift, Gilt)));
+        public static Sprite ButtonSprite =>
+            _buttonSprite != null ? _buttonSprite : (_buttonSprite = Slice9(Panel(BtnFill, Lift(BtnFill), Gilt)));
+        public static Sprite ButtonHoverSprite =>
+            _buttonHoverSprite != null ? _buttonHoverSprite : (_buttonHoverSprite = Slice9(Panel(BtnHover, Lift(BtnHover), GiltBright)));
+        public static Sprite ButtonActiveSprite =>
+            _buttonActiveSprite != null ? _buttonActiveSprite : (_buttonActiveSprite = Slice9(Panel(BtnActive, BtnActive, Gilt)));
 
         private static Sprite Slice9(Texture2D tex)
         {
