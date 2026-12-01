@@ -185,6 +185,28 @@ If you want scene-stored references to survive across machines, commit the
 `.gitignore`). Do that from **one** machine and let the others pull, so the
 GUIDs agree.
 
+## An offline render is a design aid, not verification
+
+There is no Unity in the authoring environment and CI never opens one, so it is
+tempting to mock a scene in Python — place the real props and standees on the real
+`GridToWorld` lattice with the same scale and sort maths — and treat the picture
+as evidence. **It is not.** A mock only shows what you told it; the bugs are
+exactly where the mock and the game disagree, and the mock cannot know where that
+is.
+
+Concretely: for several commits the offline render showed a clean isometric room,
+while in the game **every NPC, chest and door stood on a waist-high stone block**
+and all marker art was stretched a third too tall. The mock hardcoded "border
+cells are blocked" and never modelled `Interactable.Place`, and it drew markers at
+a uniform scale without the `(0.6, 0.8, 0.6)` parent every real marker carries.
+Both bugs lived precisely in the gap between the two.
+
+So: use a render to judge composition, palette and scale *relative to each other*.
+Never report it as "how it looks", and never let it stand in for pressing Play.
+What a mock cannot catch, a gate sometimes can — prefer moving a claim into
+`tools/check-world-art.py`, where it is checked against the real files, over
+confirming it in a picture.
+
 ## Two builds, very different fidelity
 
 This repo contains **two games sharing one body of content**:
