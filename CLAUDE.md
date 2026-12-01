@@ -98,6 +98,14 @@ marker renamed out of its `PropArt` rule, silently goes back to being a box. It
 also warns (without failing) when a named NPC lands on the generic `Neutral`
 standee, which is not a cube but is a character wearing a stranger's face.
 
+It also verifies the art **imports as what the C# asks for**: Props and Standees
+as Sprites with a bottom-centre pivot, iso tiles as 128x64 Sprites at 128 px/unit
+(exactly one floor tile), no duplicate GUID anywhere under `Assets/Resources`
+(Unity silently drops one of the pair), and no prop that no rule or code path can
+reach. That is the quiet failure mode: get one importer setting wrong and
+`Resources.Load` returns null for everything, every marker falls back to a cube,
+and every name-level check still passes.
+
 It harvests labels that are **not plain literals**, which is where every label bug
 found so far was hiding: ternary arms (`MakeNpc(grid, cond ? "A" : "B")`),
 interpolated strings, and labels assigned to a field elsewhere

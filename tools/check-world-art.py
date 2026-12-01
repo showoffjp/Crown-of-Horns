@@ -18,7 +18,7 @@ Mirrored from:
 
 Run: python3 tools/check-world-art.py
 """
-import glob, os, re, sys
+import glob, os, re, struct, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SCRIPTS = os.path.join(ROOT, "Assets", "Scripts")
@@ -122,6 +122,65 @@ def harvest_labels(text):
                 found.append(("Examine", lit))   # these fields are passed to Make* as the label
     return found, partial
 
+def check_assets(props, standees):
+    """The generated art must actually import as what the C# asks Resources.Load for.
+
+    This is the quiet failure mode: get an importer setting wrong and
+    Resources.Load returns null for everything, every marker falls back to a cube,
+    and every other check in this file still passes because the NAMES all line up.
+    CI never opens Unity, so nothing else would notice."""
+    bad = []
+    def field(meta_text, name):
+        m = re.search(r"^\s*%s:\s*(.+)$" % re.escape(name), meta_text, re.M)
+        return m.group(1).strip() if m else None
+
+    # Sprites, with the bottom-centre pivot the world placement assumes.
+    for folder, want in (("Props", ("8", "1", "7")), ("Standees", ("8", "1", "7"))):
+        d = os.path.join(RES, folder)
+        for png in sorted(glob.glob(os.path.join(d, "*.png"))):
+            meta = png + ".meta"
+            if not os.path.exists(meta):
+                bad.append("%s has no .meta — Unity will assign a fresh GUID per clone" % png)
+                continue
+            t = open(meta, encoding="utf-8", errors="replace").read()
+            got = (field(t, "textureType"), field(t, "spriteMode"), field(t, "alignment"))
+            if got != want:
+                bad.append("%s imports as %s, needs %s (textureType/spriteMode/alignment)"
+                           % (png, got, want))
+
+    # One iso tile must be exactly one floor tile: 128x64 at 128 px/unit.
+    for png in sorted(glob.glob(os.path.join(RES, "Art/DCSS/iso/**/*.png"), recursive=True)):
+        meta = png + ".meta"
+        if not os.path.exists(meta):
+            bad.append("%s has no .meta" % png); continue
+        t = open(meta, encoding="utf-8", errors="replace").read()
+        if field(t, "textureType") != "8":
+            bad.append("%s is not a Sprite — Resources.Load<Sprite> returns null" % png)
+        if field(t, "spritePixelsToUnits") != "128":
+            bad.append("%s is not 128 px/unit, so it will not tile the lattice" % png)
+        with open(png, "rb") as f:
+            head = f.read(24)
+        if head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) != (128, 64):
+            bad.append("%s is not 128x64" % png)
+
+    # A duplicate GUID makes Unity silently drop one of the two assets.
+    seen = {}
+    for meta in glob.glob(os.path.join(RES, "**", "*.meta"), recursive=True):
+        g = field(open(meta, encoding="utf-8", errors="replace").read(), "guid")
+        if not g:
+            continue
+        if g in seen:
+            bad.append("duplicate GUID %s: %s and %s" % (g, seen[g], meta))
+        seen[g] = meta
+
+    # Art nothing can ever reach is art that silently rotted.
+    src = (open(os.path.join(SCRIPTS, "Rendering", "PropArt.cs"), encoding="utf-8").read()
+           + open(os.path.join(SCRIPTS, "Rendering", "MarkerArt.cs"), encoding="utf-8").read())
+    for name in sorted(props):
+        if ('"%s"' % name) not in src:
+            bad.append("Props/%s.png is named by no rule and no code path — dead art" % name)
+    return bad
+
 def main():
     props, standees, tokens = names_in("Props"), names_in("Standees"), names_in("Sprites")
     rules = prop_rules()
@@ -202,8 +261,16 @@ def main():
               "  tools/gen-props.py, then re-run tools/gen-standees.py.", file=sys.stderr)
         return 1
 
+    asset_problems = check_assets(props, standees)
+    if asset_problems:
+        print("✗ the generated art will not load the way the C# asks for it:", file=sys.stderr)
+        for b in asset_problems:
+            print("    " + b, file=sys.stderr)
+        return 1
+
     print(f"✓ world art complete: {len(markers)} markers and {len(units)} unit names all "
-          f"resolve ({len(props)} props, {len(standees)} standees)")
+          f"resolve ({len(props)} props, {len(standees)} standees), and every asset "
+          f"imports as the C# expects")
     return 0
 
 if __name__ == "__main__":

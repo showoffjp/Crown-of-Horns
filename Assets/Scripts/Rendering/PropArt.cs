@@ -51,6 +51,10 @@ namespace SunderedCrown.Rendering
                      "optional fight", "join the battle" }, "battle", 0.82f),
 
             // --- ways through ---------------------------------------------------
+            // A door already forced reads wrong as a closed one. Just "forced":
+            // "doorway" would be the grave/Gravedigger mistake again, since
+            // "Sister Garrow, in the doorway" is a person.
+            (new[] { "forced" }, "door_open", 1.20f),
             (new[] { "door", "gate", "portal", "hatch", "postern", "(enter)", "almshouse" }, "door", 1.20f),
             (new[] { "stairs up", "climb back", "back to", "back out", "step back",
                      "leave the", "way out", "up to", "ride the wreckage" }, "stairs_up", 0.52f),
