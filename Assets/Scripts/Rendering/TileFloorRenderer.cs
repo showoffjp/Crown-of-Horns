@@ -85,9 +85,14 @@ namespace SunderedCrown.Rendering
                     // the camera occludes what stands behind it.
                     int row = Mathf.RoundToInt(-w.y * 100f);
 
-                    if (cell.walkable || walls == null)
+                    // A cell a marker stands on is floor, not wall. Interactable.Place
+                    // clears `walkable` purely so the party routes around the marker;
+                    // reading that flag alone raised a stone block under every NPC,
+                    // chest and door in the game and left them standing on pillars.
+                    bool isFloor = cell.walkable || cell.occupiedByProp;
+                    if (isFloor || walls == null)
                     {
-                        var set = cell.walkable ? floors : (walls ?? floors);
+                        var set = isFloor ? floors : (walls ?? floors);
                         Tile(set, x, y, new Vector3(w.x, w.y, depth), row - 20, Color.white);
                         continue;
                     }
@@ -140,18 +145,19 @@ namespace SunderedCrown.Rendering
                     tile.transform.localScale = new Vector3(grid.tileWidth * 0.94f, grid.tileHeight * 0.94f, 0.02f);
 
                     var mat = tile.GetComponent<Renderer>().material;
-                    var set = cell.walkable ? floors : walls;
+                    bool isFloor = cell.walkable || cell.occupiedByProp;   // see BuildIso
+                    var set = isFloor ? floors : walls;
                     var tex = Pick(set, x, y);
 
                     if (tex != null)
                     {
                         mat.mainTexture = tex;
-                        mat.color = cell.walkable && ((x + y) & 1) == 0
+                        mat.color = isFloor && ((x + y) & 1) == 0
                             ? Color.white : new Color(0.88f, 0.88f, 0.92f);
                     }
                     else
                     {
-                        mat.color = !cell.walkable ? blocked : (((x + y) & 1) == 0 ? tileA : tileB);
+                        mat.color = !isFloor ? blocked : (((x + y) & 1) == 0 ? tileA : tileB);
                     }
                 }
         }

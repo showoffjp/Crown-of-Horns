@@ -42,6 +42,86 @@ def prop_rules():
 def cs_sources():
     return sorted(glob.glob(os.path.join(SCRIPTS, "**", "*.cs"), recursive=True))
 
+MAKE = re.compile(r'Make(Npc|Examine|Exit|Container|Marker)\(\s*grid\s*,\s*')
+# Only the fields that are actually PASSED to a Make* call as the label. A blanket
+# \w*[Ll]abel match sweeps in every dialogue choice label in the game.
+LABEL_FIELD = re.compile(
+    r'\b(?:examineLabel|followLabel|echoLabel2?|fightLabel|bonusFightLabel|leaveLabel|'
+    r'revealNpcLabel|resolutionNpcLabel)\s*=\s*("(?:[^"\\]|\\.)*")')
+HOLE = re.compile(r'\{[^{}]*\}')
+STRINGS = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+def _arg_expr(text, start):
+    """The first argument's source text, from `start` to the comma that ends it.
+
+    Not a regex job: the argument can be a ternary, an interpolated string or a
+    call, all of which contain commas and parentheses of their own."""
+    depth, i, in_str, out = 0, start, False, []
+    while i < len(text):
+        c = text[i]
+        if in_str:
+            if c == "\\":
+                out.append(text[i:i + 2]); i += 2; continue
+            if c == '"':
+                in_str = False
+        elif c == '"':
+            in_str = True
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            if depth == 0:
+                break
+            depth -= 1
+        elif c == "," and depth == 0:
+            break
+        out.append(c); i += 1
+    return "".join(out)
+
+def _is_label(lit):
+    """A marker label, not a separator or a formatting scrap. Pulling literals out
+    of ternaries and interpolations also picks up things like ":" and " - "."""
+    lit = lit.strip()
+    if len(lit) < 4 or sum(c.isalpha() for c in lit) < 3:
+        return False
+    # "name + \" - here, now\"" leaves a tail that is not a label on its own.
+    return lit[0].isalnum()
+
+def _split_interpolated(raw):
+    """Literal segments of an interpolated string, with the {...} holes removed.
+
+    A segment is not a whole label - the runtime label is the segments plus
+    whatever the holes evaluate to - so these are only good enough to check for
+    keyword collisions, never for art coverage."""
+    return [seg.strip() for seg in HOLE.sub("\u0000", raw).split("\u0000") if len(seg.strip()) >= 4]
+
+def harvest_labels(text):
+    """Every marker label in a file, including the ones that are not plain literals.
+
+    The first version of this gate matched only `Make*(grid, "literal"`, and every
+    label bug found so far hid in the gap: a ternary arm ("A street child, watching
+    the stalls"), an interpolated string ($"Pedestal — ...place a token"), and a
+    field assigned elsewhere (examineLabel = "The deconsecrated chapel"). Those are
+    exactly the labels nobody eyeballs, so they are exactly where a keyword
+    collision survives."""
+    found, partial = [], []
+    for m in MAKE.finditer(text):
+        expr = _arg_expr(text, m.end())
+        interpolated = "$\"" in expr
+        for lit in STRINGS.findall(expr):
+            lit = lit.strip()
+            if not _is_label(lit):
+                continue
+            if interpolated and ("{" in lit or "}" in lit):
+                partial.extend(_split_interpolated(lit))
+            else:
+                found.append((m.group(1), lit))
+    for m in LABEL_FIELD.finditer(text):
+        for lit in STRINGS.findall(m.group(1)):
+            lit = lit.strip()
+            if _is_label(lit):
+                found.append(("Examine", lit))   # these fields are passed to Make* as the label
+    return found, partial
+
 def main():
     props, standees, tokens = names_in("Props"), names_in("Standees"), names_in("Sprites")
     rules = prop_rules()
@@ -57,20 +137,28 @@ def main():
         return None
 
     def standee_for(label):
+        """Mirrors WorldArt.Standee: exact, then progressively shorter prefixes."""
         if not label:
             return None
         if label in standees:
             return label
-        first = label.split(" ")[0]
-        return first if first in standees else None
+        probe = label
+        while " " in probe:
+            probe = probe.rsplit(" ", 1)[0].rstrip(" ,\u2014-:;(")
+            if not probe:
+                break
+            if probe in standees:
+                return probe
+        return None
 
-    markers, units = {}, set()
-    marker_pat = re.compile(r'Make(Npc|Examine|Exit|Container|Marker)\(grid,\s*"([^"]+)"')
+    markers, units, fragments = {}, set(), set()
     unit_pat = re.compile(r'displayName\s*=\s*"([^"]+)"')
     for path in cs_sources():
         text = open(path, encoding="utf-8", errors="replace").read()
-        for kind, label in marker_pat.findall(text):
+        whole, frags = harvest_labels(text)
+        for kind, label in whole:
             markers.setdefault(label, set()).add(kind)
+        fragments.update(frags)
         units.update(unit_pat.findall(text))
 
     bad, generic = [], []

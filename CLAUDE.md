@@ -96,7 +96,15 @@ resolution order (`MarkerArt.Resolve`, `UnitSpriteSkinner.Resolve`,
 through it — CI never runs Unity, so otherwise an NPC with no portrait, or a
 marker renamed out of its `PropArt` rule, silently goes back to being a box. It
 also warns (without failing) when a named NPC lands on the generic `Neutral`
-standee, which is not a cube but is a character wearing a stranger's face. Treat a green CI as saying nothing about
+standee, which is not a cube but is a character wearing a stranger's face.
+
+It harvests labels that are **not plain literals**, which is where every label bug
+found so far was hiding: ternary arms (`MakeNpc(grid, cond ? "A" : "B")`),
+interpolated strings, and labels assigned to a field elsewhere
+(`examineLabel = "..."`). Scanning only `Make*(grid, "literal"` saw 76 markers;
+parsing the argument expression properly sees 137. `tools/gen-portraits-v3.py`
+harvests ternary arms the same way, so those NPCs get their own face instead of
+the generic one. Treat a green CI as saying nothing about
 whether the Unity project actually compiles.
 
 ### packages-lock.json
@@ -383,6 +391,41 @@ despite the cubes there is no 3D scene here. Consequences worth knowing:
   horizontal position change its depth, so a near-right sprite could draw behind a
   far-left one. Art lifted off the ground passes `basis` so it still sorts by the
   tile it stands on.
+
+### A marker's own tile is floor, not a wall
+
+`Interactable.Place` clears `GridCell.walkable` purely so the party routes to an
+adjacent tile instead of walking into the thing. `TileFloorRenderer` reads
+`walkable` to decide floor vs. architecture, so for a while **every NPC, chest,
+door and brazier in the game stood on top of a waist-high stone block**, with its
+contact shadow pinned at the block's base. `GridCell.occupiedByProp` separates the
+two meanings; the renderer treats `walkable || occupiedByProp` as floor.
+
+### Marker roots are scaled (0.6, 0.8, 0.6) — non-uniformly
+
+Every `MakeMarker` factory in the game builds its placeholder cube with that
+scale, and a child's local scale is multiplied by it. Art set to a uniform `s`
+therefore rendered at `(0.6s, 0.8s)`: stretched a third too tall for its own
+aspect, and a third taller than a party member drawn from the *identical* standee
+— because `GridUnit` roots are uniform `(0.6, 0.6, 0.6)`. `MarkerArt` divides the
+parent's scale out so `PersonHeight`, `MaxWidth`, `FootDrop` and the shadow's 2:1
+squash mean what they say in world units. Anything else parented to a marker has
+to do the same.
+
+### Keyword rules match inside other words
+
+`PropArt.Match` is an unanchored `Contains`, so a keyword matches wherever it
+lands. Found in the wild: `crate` inside "decons**crate**d" drew Varra's chapel as
+a barrel; `grave` inside "**Grave**digger" drew a talkable person as a headstone;
+`stall` inside "the **stall**s" drew a street child as a market stall; and
+`echo in the` would have claimed "Vaelin — an echo in the Weave", who is a person.
+Prefer a key with a boundary (`" crate"`, `"the grave"`) or drop it when the
+rule's other keys already cover every real label.
+
+`WorldArt.Standee` also walks back **word by word**, not just to the first word. A
+label is often a name plus where they are standing — "A Grey Gravedigger at the
+Low Ground" — and a first-word fallback asks for "A", misses, and lets the prop
+table claim a person.
 
 ### Containers must carry a lootFlag
 

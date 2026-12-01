@@ -42,11 +42,24 @@ namespace SunderedCrown.Rendering
             string key = "standee:" + speaker;
             if (_cache.TryGetValue(key, out var cached)) return cached;
 
-            string first = speaker;
-            int sp = speaker.IndexOf(' ');
-            if (sp > 0) first = speaker.Substring(0, sp);
-
-            var art = FromFolder("Standees", speaker) ?? FromFolder("Standees", first);
+            // Exact name, then progressively shorter prefixes, then the first word.
+            // A marker's label is often the character's name plus where they are
+            // standing — "A Grey Gravedigger at the Low Ground" — and a first-word
+            // fallback asks for "A", misses, and lets the prop keyword table claim a
+            // person. Walking back a word at a time finds "A Grey Gravedigger", which
+            // is on disk.
+            Sprite art = FromFolder("Standees", speaker);
+            if (art == null)
+            {
+                string probe = speaker;
+                int cut;
+                while (art == null && (cut = probe.LastIndexOf(' ')) > 0)
+                {
+                    probe = probe.Substring(0, cut).TrimEnd(' ', ',', '—', '-', ':', ';', '(');
+                    if (probe.Length == 0) break;
+                    art = FromFolder("Standees", probe);
+                }
+            }
             _cache[key] = art;
             return art;
         }

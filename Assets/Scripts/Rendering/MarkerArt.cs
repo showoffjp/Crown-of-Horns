@@ -62,11 +62,20 @@ namespace SunderedCrown.Rendering
             var mr = go.GetComponent<MeshRenderer>();
             if (mr != null) mr.enabled = false;
 
-            AddShadow(go, height);
+            // Every MakeMarker factory in the game builds its cube with the
+            // NON-UNIFORM localScale (0.6, 0.8, 0.6), so a child's local scale is
+            // multiplied by that and comes out stretched: art set to a uniform s
+            // rendered at (0.6s, 0.8s), i.e. 1.33x too tall for its own aspect and a
+            // third taller than a party member drawn from the identical standee —
+            // breaking the size contract UnitSpriteSkinner documents. Divide the
+            // parent out so local values mean what they say in world units.
+            Vector3 p = Scale(go.transform);
+
+            AddShadow(go, height, p);
 
             var art = new GameObject(ArtChild);
             art.transform.SetParent(go.transform, false);
-            art.transform.localPosition = new Vector3(0f, FootDrop, -0.02f);
+            art.transform.localPosition = new Vector3(0f, FootDrop / p.y, -0.02f / p.z);
 
             var sr = art.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
@@ -84,7 +93,7 @@ namespace SunderedCrown.Rendering
             if (h > 0.0001f && w > 0.0001f)
             {
                 float s = Mathf.Min(height / h, MaxWidth / w);
-                art.transform.localScale = new Vector3(s, s, s);
+                art.transform.localScale = new Vector3(s / p.x, s / p.y, 1f);
             }
 
             art.AddComponent<CameraBillboard>();
@@ -142,6 +151,17 @@ namespace SunderedCrown.Rendering
             return null;
         }
 
+        /// <summary>A transform's own scale, with zeros and near-zeros replaced by 1
+        /// so dividing by it is always safe.</summary>
+        private static Vector3 Scale(Transform t)
+        {
+            Vector3 v = t.localScale;
+            return new Vector3(
+                Mathf.Abs(v.x) > 1e-4f ? v.x : 1f,
+                Mathf.Abs(v.y) > 1e-4f ? v.y : 1f,
+                Mathf.Abs(v.z) > 1e-4f ? v.z : 1f);
+        }
+
         private static void Strip(GameObject go, string child)
         {
             var t = go.transform.Find(child);
@@ -151,14 +171,14 @@ namespace SunderedCrown.Rendering
         /// <summary>A soft blob under the art, so it sits on the tile instead of
         /// floating above it. Built from a generated texture — one asset-free
         /// radial falloff shared by every marker in the game.</summary>
-        private static void AddShadow(GameObject go, float height)
+        private static void AddShadow(GameObject go, float height, Vector3 p)
         {
             var sprite = ShadowSprite();
             if (sprite == null) return;
 
             var sh = new GameObject(ShadowChild);
             sh.transform.SetParent(go.transform, false);
-            sh.transform.localPosition = new Vector3(0f, FootDrop + 0.02f, 0.04f);
+            sh.transform.localPosition = new Vector3(0f, (FootDrop + 0.02f) / p.y, 0.04f / p.z);
 
             var sr = sh.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
@@ -173,8 +193,10 @@ namespace SunderedCrown.Rendering
             sort.offset = -1;
 
             // Wider for a taller thing, and squashed to the floor's 2:1 projection.
+            // Squashed to the floor's 2:1 projection — in WORLD units, so the
+            // parent's own squash has to come out first or the blob reads 1.5:1.
             float w = Mathf.Clamp(0.30f + height * 0.34f, 0.34f, 0.92f);
-            sh.transform.localScale = new Vector3(w, w * 0.5f, 1f);
+            sh.transform.localScale = new Vector3(w / p.x, (w * 0.5f) / p.y, 1f);
         }
 
         private static Sprite ShadowSprite()

@@ -44,7 +44,11 @@ namespace SunderedCrown.World
         public void Place(GridSystem grid)
         {
             Cell = grid.GetCell(coord);
-            if (Cell != null) Cell.walkable = false; // route the party to an adjacent tile
+            if (Cell != null)
+            {
+                Cell.walkable = false;        // route the party to an adjacent tile
+                Cell.occupiedByProp = true;   // ...but the floor under it is still floor
+            }
             transform.position = grid.GridToWorld(coord.x, coord.y);
         }
 

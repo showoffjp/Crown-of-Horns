@@ -40,12 +40,15 @@ namespace SunderedCrown.Rendering
 
             // --- containers ---------------------------------------------------
             (new[] { "chest", "strongbox", "coffer", "reliquary", "lockbox", "casket", "cache" }, "chest", 0.46f),
-            (new[] { "barrel", "crate", "keg", "sack", "supplies" }, "barrel", 0.52f),
+            // " crate"/"crates" and not bare "crate": "deconsecrated" contains it, so
+            // Varra's chapel rendered as a wooden barrel.
+            (new[] { "barrel", " crate", "crates", "keg", "sack", "supplies" }, "barrel", 0.52f),
 
             // --- a fight lives here ---------------------------------------------
             (new[] { "cold brazier", "stilled", "cold ash" }, "brazier_cold", 0.82f),
             (new[] { "(battle)", "miniboss", "hold the line", "face the", "break the",
-                     "defend", "unbound maw", "cell gathers", "damnation-rite" }, "battle", 0.82f),
+                     "defend", "unbound maw", "cell gathers", "damnation-rite",
+                     "optional fight", "join the battle" }, "battle", 0.82f),
 
             // --- ways through ---------------------------------------------------
             (new[] { "door", "gate", "portal", "hatch", "postern", "(enter)", "almshouse" }, "door", 1.20f),
@@ -59,14 +62,21 @@ namespace SunderedCrown.Rendering
 
             // --- written things -----------------------------------------------------
             (new[] { "board", "notice", "broadside", "slogan", "poster", "proclamation", "pinned" }, "board", 0.88f),
-            (new[] { "ledger", "book", "tome", "accounts", "record", "codex", "scroll" }, "ledger", 0.74f),
+            (new[] { "ledger", "book", "tome", "accounts", "record", "codex", "scroll",
+                     "contract", "the invoice", "decide ", "make the call", "a scene" }, "ledger", 0.74f),
 
             // --- the grey -------------------------------------------------------------
             (new[] { "wall of the faithless", "wall of names", "the wall" }, "wall", 1.18f),
             (new[] { "rift", "tear", "skip", "spellplague", "god-wound", "shimmer",
-                     "breach", "falling sky" }, "rift", 0.96f),
+                     "breach", "falling sky", "echo of an older", "strange sight", "wound in the world", "mythallar",
+                     "the forging", "falling fragment", "resonance" }, "rift", 0.96f),
             (new[] { "knotted rope", "knotted cord", "memorial of knotted" }, "bones", 0.88f),
-            (new[] { "shrine", "memorial", "altar", "grave", "tomb", "cairn" }, "shrine", 0.88f),
+            // No bare "grave": it matches "Gravedigger", and a talkable person was
+            // being drawn as a headstone. "shrine/memorial/altar/tomb/cairn" already
+            // cover every shrine-like label in the game.
+            (new[] { "shrine", "memorial", "altar", "the grave", "graves", "tomb", "cairn",
+                     "chapel", "tribunal", "the scales" }, "shrine", 0.88f),
+            (new[] { "pedestal", "place a token", "plinth" }, "pedestal", 0.66f),
             (new[] { "banner", "standard", "flag", "pennant" }, "banner", 1.16f),
             (new[] { "statue", "idol", "effigy", "monument", "colossus" }, "statue", 1.20f),
 
@@ -76,7 +86,9 @@ namespace SunderedCrown.Rendering
             (new[] { "corpse", "the fallen", "remains", "lie where they fell", "dead body" }, "corpse", 0.32f),
 
             // --- places -----------------------------------------------------------------
-            (new[] { "market", "sundries", "fence", "stall", "wares", "goods", "shop", "merchant" }, "market", 0.82f),
+            // No "stall": it matches "watching the stalls", which is a child, not a
+            // stall. The other keys already cover every market marker in the game.
+            (new[] { "market", "sundries", "fence", "wares", "goods", "shop", "merchant" }, "market", 0.82f),
             (new[] { "docks", "waterfront", "streets", "niche", "safehouse", "quarter",
                      "court of", "taproom" }, "signpost", 0.98f),
             (new[] { "chairs", "corner with", "table" }, "chairs", 0.58f),

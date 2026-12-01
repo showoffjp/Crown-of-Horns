@@ -41,6 +41,13 @@ namespace SunderedCrown.Rendering
 
         private static readonly Color Void = new Color(0.047f, 0.043f, 0.063f);
 
+        /// One sheet per era, built once. Without this, Build() minted a fresh
+        /// 256x256 texture plus a Sprite on every mode entry, each flagged
+        /// HideFlags.DontSave — which includes DontUnloadUnusedAsset, so nothing
+        /// could ever reclaim them. At most seven sheets are ever needed.
+        private static readonly System.Collections.Generic.Dictionary<string, Sprite> _sheets =
+            new System.Collections.Generic.Dictionary<string, Sprite>();
+
         [Tooltip("Multiple of the camera's visible height to cover. Above 1 so the\n        edge never enters frame while the camera pans.")]
         public float cover = 2.6f;
 
@@ -60,9 +67,21 @@ namespace SunderedCrown.Rendering
         {
             var cam = Camera.main;
 
+            // The camera outlives the mode: CampaignBootstrap destroys and rebuilds
+            // its mode root on every transition, but AutoBoot's camera is created
+            // once and never touched again. A backdrop parented to it therefore
+            // survives the floor it was built for, and without this they only ever
+            // accumulate — all at the same position, scale and sorting order, so
+            // which era's tint you actually see becomes undefined.
+            if (cam != null)
+            {
+                var stale = cam.transform.Find("Backdrop");
+                if (stale != null) Destroy(stale.gameObject);
+            }
+
             var go = new GameObject("Backdrop");
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Build(Glow(floorFamily));
+            sr.sprite = Sheet(floorFamily);
             sr.sortingOrder = SortingOrder;
 
             if (cam != null)
@@ -91,6 +110,16 @@ namespace SunderedCrown.Rendering
             float h = _cam.orthographic ? _cam.orthographicSize * 2f : 16f;
             float s = h * cover;
             transform.localScale = new Vector3(s, s, 1f);
+        }
+
+        /// <summary>The sheet for an era, built on first use and kept.</summary>
+        private static Sprite Sheet(string floorFamily)
+        {
+            string key = floorFamily ?? "";
+            if (_sheets.TryGetValue(key, out var cached) && cached != null) return cached;
+            var made = Build(Glow(floorFamily));
+            _sheets[key] = made;
+            return made;
         }
 
         private static Sprite Build(Color glow)

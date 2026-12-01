@@ -1364,6 +1364,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/A Face Half-Out of the Stone.png",portrait,png,51KB,51435,no
 "Assets/Resources/Portraits/A Faithless soul, half-dissolved.png",portrait,png,50KB,50685,no
 "Assets/Resources/Portraits/A Faithless soul.png",portrait,png,58KB,59354,no
+"Assets/Resources/Portraits/A Fist gripping a small thief.png",portrait,png,46KB,46459,no
 "Assets/Resources/Portraits/A Furious Girl in a Niche.png",portrait,png,51KB,51407,no
 "Assets/Resources/Portraits/A Grave-Tender at Their Work.png",portrait,png,50KB,50643,no
 "Assets/Resources/Portraits/A Grey Cat on a Closed Book.png",portrait,png,49KB,49239,no
@@ -1388,10 +1389,15 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/A Woman of Many Faces.png",portrait,png,49KB,49970,no
 "Assets/Resources/Portraits/A Young Judge, Certain.png",portrait,png,46KB,46903,no
 "Assets/Resources/Portraits/A bored Flaming Fist picket.png",portrait,png,46KB,46101,no
+"Assets/Resources/Portraits/A bound informant, watched by Harpers.png",portrait,png,48KB,48777,no
+"Assets/Resources/Portraits/A dying man on a cot.png",portrait,png,47KB,47939,no
+"Assets/Resources/Portraits/A ferryman, frantic.png",portrait,png,46KB,46509,no
+"Assets/Resources/Portraits/A freshly-tended cot, its blanket folded.png",portrait,png,47KB,47187,no
 "Assets/Resources/Portraits/A girl in the Wall (Maerin).png",portrait,png,47KB,48016,no
 "Assets/Resources/Portraits/A girl in the Wall.png",portrait,png,58KB,58657,no
 "Assets/Resources/Portraits/A huddle of the unclaimed.png",portrait,png,46KB,47069,no
 "Assets/Resources/Portraits/A smuggler keeping to the shadows.png",portrait,png,48KB,48332,no
+"Assets/Resources/Portraits/A street child, watching the stalls.png",portrait,png,46KB,46438,no
 "Assets/Resources/Portraits/A wary Harper handler.png",portrait,png,47KB,47398,no
 "Assets/Resources/Portraits/A weary dockhand.png",portrait,png,43KB,43974,no
 "Assets/Resources/Portraits/Acererak.png",portrait,png,50KB,50766,no
@@ -1399,6 +1405,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/Aldric Morn (the tea is on).png",portrait,png,46KB,46395,no
 "Assets/Resources/Portraits/Aldric Morn.png",portrait,png,46KB,46733,no
 "Assets/Resources/Portraits/An Old Elf Outside the Walls.png",portrait,png,50KB,50833,no
+"Assets/Resources/Portraits/An empty chair, the ropes cut.png",portrait,png,47KB,47795,no
 "Assets/Resources/Portraits/Ander.png",portrait,png,42KB,42973,no
 "Assets/Resources/Portraits/Ansel.png",portrait,png,44KB,45054,no
 "Assets/Resources/Portraits/Anwen.png",portrait,png,46KB,46498,no
@@ -1515,6 +1522,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/Justiciar Aldous Vane.png",portrait,png,50KB,50374,no
 "Assets/Resources/Portraits/Justiciar Orin.png",portrait,png,43KB,43699,no
 "Assets/Resources/Portraits/Justiciar Vane.png",portrait,png,45KB,45652,no
+"Assets/Resources/Portraits/Justiciar Veld — the tribunal.png",portrait,png,43KB,43091,no
 "Assets/Resources/Portraits/Justiciar Veld.png",portrait,png,86KB,87168,no
 "Assets/Resources/Portraits/Kael.png",portrait,png,45KB,45957,no
 "Assets/Resources/Portraits/Karsus's Apprentice.png",portrait,png,49KB,50151,no
@@ -1536,6 +1544,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/Maelis.png",portrait,png,47KB,47996,no
 "Assets/Resources/Portraits/Maerin.png",portrait,png,78KB,79150,no
 "Assets/Resources/Portraits/Magister Cole.png",portrait,png,49KB,49468,no
+"Assets/Resources/Portraits/Make the call.png",portrait,png,45KB,45911,no
 "Assets/Resources/Portraits/Makeb the Elder.png",portrait,png,47KB,47844,no
 "Assets/Resources/Portraits/Marek.png",portrait,png,45KB,45655,no
 "Assets/Resources/Portraits/Marenka.png",portrait,png,46KB,46770,no
@@ -1601,6 +1610,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/Posset.png",portrait,png,47KB,48012,no
 "Assets/Resources/Portraits/Proctor Ynn.png",portrait,png,48KB,48588,no
 "Assets/Resources/Portraits/Quietknife Senna.png",portrait,png,49KB,49215,no
+"Assets/Resources/Portraits/Quill, the broker (a cambion).png",portrait,png,47KB,47539,no
 "Assets/Resources/Portraits/Quill-and-Ledger Mas.png",portrait,png,49KB,49543,no
 "Assets/Resources/Portraits/Quill.png",portrait,png,77KB,78794,no
 "Assets/Resources/Portraits/Raistlin Majere.png",portrait,png,45KB,45902,no
@@ -1643,6 +1653,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/Sister Vharn.png",portrait,png,51KB,51253,no
 "Assets/Resources/Portraits/Sister Wren.png",portrait,png,49KB,49360,no
 "Assets/Resources/Portraits/Skritch.png",portrait,png,45KB,45272,no
+"Assets/Resources/Portraits/Someone, cornered.png",portrait,png,44KB,44960,no
 "Assets/Resources/Portraits/Sparrow.png",portrait,png,45KB,45284,no
 "Assets/Resources/Portraits/Sprat.png",portrait,png,46KB,47082,no
 "Assets/Resources/Portraits/Squik.png",portrait,png,47KB,47254,no
@@ -1691,6 +1702,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/The Mournlight.png",portrait,png,51KB,51270,no
 "Assets/Resources/Portraits/The Mythallar-Keeper.png",portrait,png,45KB,45200,no
 "Assets/Resources/Portraits/The Niche-Book.png",portrait,png,48KB,48899,no
+"Assets/Resources/Portraits/The Pale Cantor of the Choir.png",portrait,png,48KB,48638,no
 "Assets/Resources/Portraits/The Pale Cantor.png",portrait,png,74KB,75288,no
 "Assets/Resources/Portraits/The Pale Companion.png",portrait,png,50KB,51128,no
 "Assets/Resources/Portraits/The Patriar's Agent.png",portrait,png,49KB,49775,no
@@ -1698,6 +1710,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/The Returned Before You.png",portrait,png,49KB,50065,no
 "Assets/Resources/Portraits/The Returned.png",portrait,png,71KB,72219,no
 "Assets/Resources/Portraits/The Same Dog.png",portrait,png,50KB,50466,no
+"Assets/Resources/Portraits/The Scales — decide what she answers.png",portrait,png,44KB,44516,no
 "Assets/Resources/Portraits/The Scribe.png",portrait,png,47KB,47344,no
 "Assets/Resources/Portraits/The Sealed Stacks.png",portrait,png,47KB,48018,no
 "Assets/Resources/Portraits/The Sealed-Stacks Revenant.png",portrait,png,52KB,52614,no
@@ -1711,6 +1724,10 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/The Wall.png",portrait,png,49KB,50156,no
 "Assets/Resources/Portraits/The Weave-Deaf Child.png",portrait,png,48KB,48218,no
 "Assets/Resources/Portraits/The Witness.png",portrait,png,51KB,51435,no
+"Assets/Resources/Portraits/The contract — decide how it ends.png",portrait,png,44KB,44442,no
+"Assets/Resources/Portraits/The core — decide what becomes of home.png",portrait,png,46KB,46446,no
+"Assets/Resources/Portraits/The ferryman, mending nets.png",portrait,png,47KB,47446,no
+"Assets/Resources/Portraits/The reliquary opens — for him alone.png",portrait,png,46KB,46737,no
 "Assets/Resources/Portraits/The unclaimed.png",portrait,png,57KB,58264,no
 "Assets/Resources/Portraits/Three Shades of a Drowned Choir.png",portrait,png,50KB,50317,no
 "Assets/Resources/Portraits/Three Voices in Harmony.png",portrait,png,50KB,50797,no
@@ -1722,6 +1739,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/Toller.png",portrait,png,44KB,44412,no
 "Assets/Resources/Portraits/Unnamed.png",portrait,png,47KB,48093,no
 "Assets/Resources/Portraits/Vaelin (an echo).png",portrait,png,82KB,83207,no
+"Assets/Resources/Portraits/Vaelin — an echo in the Weave.png",portrait,png,49KB,49163,no
 "Assets/Resources/Portraits/Vaeris.png",portrait,png,46KB,46717,no
 "Assets/Resources/Portraits/Varra (a tiefling warlock).png",portrait,png,46KB,46701,no
 "Assets/Resources/Portraits/Varra.png",portrait,png,83KB,84432,no
@@ -1743,6 +1761,8 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/Wren the Younger.png",portrait,png,50KB,50896,no
 "Assets/Resources/Portraits/Wren.png",portrait,png,45KB,45140,no
 "Assets/Resources/Portraits/Wrenna Alleywind.png",portrait,png,80KB,81286,no
+"Assets/Resources/Portraits/Wrenna, cornered.png",portrait,png,46KB,46861,no
+"Assets/Resources/Portraits/Wrenna, freed — make the call.png",portrait,png,44KB,44496,no
 "Assets/Resources/Portraits/Wulfgar.png",portrait,png,44KB,44486,no
 "Assets/Resources/Portraits/Wynn.png",portrait,png,45KB,45533,no
 "Assets/Resources/Portraits/Yorrel.png",portrait,png,47KB,47878,no
@@ -1762,8 +1782,12 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Portraits/a soul with the sound worn off.png",portrait,png,42KB,42654,no
 "Assets/Resources/Portraits/a voice in the Wall.png",portrait,png,44KB,44646,no
 "Assets/Resources/Portraits/a voice in the stone.png",portrait,png,45KB,45459,no
+"Assets/Resources/Portraits/almshouse.deathbed_resolved.png",portrait,png,45KB,45442,no
 "Assets/Resources/Portraits/an unwitnessed mile.png",portrait,png,46KB,46751,no
+"Assets/Resources/Portraits/docks.ferryman_resolved.png",portrait,png,42KB,42682,no
 "Assets/Resources/Portraits/little Posy.png",portrait,png,45KB,45624,no
+"Assets/Resources/Portraits/market.urchin_resolved.png",portrait,png,48KB,48926,no
+"Assets/Resources/Portraits/safehouse.informant_resolved.png",portrait,png,49KB,49563,no
 "Assets/Resources/Portraits/six marks on the doorframe.png",portrait,png,45KB,45508,no
 "Assets/Resources/Portraits/the Accuser.png",portrait,png,44KB,44357,no
 "Assets/Resources/Portraits/the Arbiter.png",portrait,png,46KB,46083,no
@@ -1850,6 +1874,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Props/figure.png",uncategorized,png,2.2KB,2217,no
 "Assets/Resources/Props/ledger.png",uncategorized,png,8.4KB,8552,no
 "Assets/Resources/Props/market.png",uncategorized,png,2.0KB,1979,no
+"Assets/Resources/Props/pedestal.png",uncategorized,png,5.8KB,5903,no
 "Assets/Resources/Props/rift.png",uncategorized,png,17KB,16567,no
 "Assets/Resources/Props/shrine.png",uncategorized,png,5.6KB,5667,no
 "Assets/Resources/Props/signpost.png",uncategorized,png,8.0KB,8146,no
@@ -1945,6 +1970,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/A Face Half-Out of the Stone.png",uncategorized,png,4.1KB,4097,no
 "Assets/Resources/Standees/A Faithless soul, half-dissolved.png",uncategorized,png,6.1KB,6220,no
 "Assets/Resources/Standees/A Faithless soul.png",uncategorized,png,17KB,16672,no
+"Assets/Resources/Standees/A Fist gripping a small thief.png",uncategorized,png,4.2KB,4203,no
 "Assets/Resources/Standees/A Furious Girl in a Niche.png",uncategorized,png,4.0KB,4009,no
 "Assets/Resources/Standees/A Grave-Tender at Their Work.png",uncategorized,png,3.9KB,3977,no
 "Assets/Resources/Standees/A Grey Cat on a Closed Book.png",uncategorized,png,4.1KB,4185,no
@@ -1969,10 +1995,15 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/A Woman of Many Faces.png",uncategorized,png,4.1KB,4164,no
 "Assets/Resources/Standees/A Young Judge, Certain.png",uncategorized,png,4.2KB,4268,no
 "Assets/Resources/Standees/A bored Flaming Fist picket.png",uncategorized,png,4.4KB,4494,no
+"Assets/Resources/Standees/A bound informant, watched by Harpers.png",uncategorized,png,4.3KB,4361,no
+"Assets/Resources/Standees/A dying man on a cot.png",uncategorized,png,4.0KB,4011,no
+"Assets/Resources/Standees/A ferryman, frantic.png",uncategorized,png,4.1KB,4108,no
+"Assets/Resources/Standees/A freshly-tended cot, its blanket folded.png",uncategorized,png,4.1KB,4134,no
 "Assets/Resources/Standees/A girl in the Wall (Maerin).png",uncategorized,png,4.1KB,4175,no
 "Assets/Resources/Standees/A girl in the Wall.png",uncategorized,png,16KB,15634,no
 "Assets/Resources/Standees/A huddle of the unclaimed.png",uncategorized,png,4.1KB,4107,no
 "Assets/Resources/Standees/A smuggler keeping to the shadows.png",uncategorized,png,4.0KB,4054,no
+"Assets/Resources/Standees/A street child, watching the stalls.png",uncategorized,png,4.4KB,4425,no
 "Assets/Resources/Standees/A wary Harper handler.png",uncategorized,png,3.9KB,3956,no
 "Assets/Resources/Standees/A weary dockhand.png",uncategorized,png,3.9KB,3987,no
 "Assets/Resources/Standees/Acererak.png",uncategorized,png,4.5KB,4530,no
@@ -1981,6 +2012,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/Aldric Morn.png",uncategorized,png,4.7KB,4777,no
 "Assets/Resources/Standees/Ally.png",uncategorized,png,4.1KB,4143,no
 "Assets/Resources/Standees/An Old Elf Outside the Walls.png",uncategorized,png,4.3KB,4403,no
+"Assets/Resources/Standees/An empty chair, the ropes cut.png",uncategorized,png,3.9KB,3892,no
 "Assets/Resources/Standees/Ander.png",uncategorized,png,4.5KB,4519,no
 "Assets/Resources/Standees/Ansel.png",uncategorized,png,4.2KB,4299,no
 "Assets/Resources/Standees/Anwen.png",uncategorized,png,4.6KB,4609,no
@@ -2101,6 +2133,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/Justiciar Aldous Vane.png",uncategorized,png,3.9KB,3961,no
 "Assets/Resources/Standees/Justiciar Orin.png",uncategorized,png,4.6KB,4678,no
 "Assets/Resources/Standees/Justiciar Vane.png",uncategorized,png,4.2KB,4210,no
+"Assets/Resources/Standees/Justiciar Veld — the tribunal.png",uncategorized,png,3.9KB,3895,no
 "Assets/Resources/Standees/Justiciar Veld.png",uncategorized,png,48KB,48952,no
 "Assets/Resources/Standees/Kael.png",uncategorized,png,4.1KB,4172,no
 "Assets/Resources/Standees/Karsus's Apprentice.png",uncategorized,png,4.0KB,3996,no
@@ -2122,6 +2155,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/Maelis.png",uncategorized,png,4.8KB,4835,no
 "Assets/Resources/Standees/Maerin.png",uncategorized,png,47KB,47640,no
 "Assets/Resources/Standees/Magister Cole.png",uncategorized,png,4.1KB,4135,no
+"Assets/Resources/Standees/Make the call.png",uncategorized,png,4.1KB,4125,no
 "Assets/Resources/Standees/Makeb the Elder.png",uncategorized,png,4.5KB,4576,no
 "Assets/Resources/Standees/Marek.png",uncategorized,png,4.7KB,4741,no
 "Assets/Resources/Standees/Marenka.png",uncategorized,png,4.3KB,4321,no
@@ -2189,6 +2223,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/Posset.png",uncategorized,png,4.5KB,4568,no
 "Assets/Resources/Standees/Proctor Ynn.png",uncategorized,png,4.1KB,4129,no
 "Assets/Resources/Standees/Quietknife Senna.png",uncategorized,png,4.1KB,4191,no
+"Assets/Resources/Standees/Quill, the broker (a cambion).png",uncategorized,png,4.1KB,4182,no
 "Assets/Resources/Standees/Quill-and-Ledger Mas.png",uncategorized,png,4.1KB,4175,no
 "Assets/Resources/Standees/Quill.png",uncategorized,png,38KB,37894,no
 "Assets/Resources/Standees/Raistlin Majere.png",uncategorized,png,4.5KB,4603,no
@@ -2233,6 +2268,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/Sister Vharn.png",uncategorized,png,4.5KB,4560,no
 "Assets/Resources/Standees/Sister Wren.png",uncategorized,png,4.4KB,4416,no
 "Assets/Resources/Standees/Skritch.png",uncategorized,png,4.3KB,4301,no
+"Assets/Resources/Standees/Someone, cornered.png",uncategorized,png,4.0KB,4000,no
 "Assets/Resources/Standees/Sparrow.png",uncategorized,png,4.3KB,4363,no
 "Assets/Resources/Standees/Sprat.png",uncategorized,png,4.2KB,4214,no
 "Assets/Resources/Standees/Squik.png",uncategorized,png,4.4KB,4504,no
@@ -2281,6 +2317,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/The Mournlight.png",uncategorized,png,4.0KB,4010,no
 "Assets/Resources/Standees/The Mythallar-Keeper.png",uncategorized,png,4.3KB,4370,no
 "Assets/Resources/Standees/The Niche-Book.png",uncategorized,png,4.5KB,4519,no
+"Assets/Resources/Standees/The Pale Cantor of the Choir.png",uncategorized,png,4.4KB,4474,no
 "Assets/Resources/Standees/The Pale Cantor.png",uncategorized,png,43KB,43337,no
 "Assets/Resources/Standees/The Pale Companion.png",uncategorized,png,4.0KB,4055,no
 "Assets/Resources/Standees/The Patriar's Agent.png",uncategorized,png,4.7KB,4788,no
@@ -2288,6 +2325,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/The Returned Before You.png",uncategorized,png,3.9KB,3981,no
 "Assets/Resources/Standees/The Returned.png",uncategorized,png,30KB,30578,no
 "Assets/Resources/Standees/The Same Dog.png",uncategorized,png,4.0KB,4010,no
+"Assets/Resources/Standees/The Scales — decide what she answers.png",uncategorized,png,3.9KB,3929,no
 "Assets/Resources/Standees/The Scribe.png",uncategorized,png,4.1KB,4121,no
 "Assets/Resources/Standees/The Sealed Stacks.png",uncategorized,png,3.9KB,3922,no
 "Assets/Resources/Standees/The Sealed-Stacks Revenant.png",uncategorized,png,6.0KB,6122,no
@@ -2301,6 +2339,10 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/The Wall.png",uncategorized,png,3.9KB,3932,no
 "Assets/Resources/Standees/The Weave-Deaf Child.png",uncategorized,png,3.9KB,3914,no
 "Assets/Resources/Standees/The Witness.png",uncategorized,png,4.1KB,4130,no
+"Assets/Resources/Standees/The contract — decide how it ends.png",uncategorized,png,4.1KB,4158,no
+"Assets/Resources/Standees/The core — decide what becomes of home.png",uncategorized,png,4.1KB,4141,no
+"Assets/Resources/Standees/The ferryman, mending nets.png",uncategorized,png,4.0KB,4003,no
+"Assets/Resources/Standees/The reliquary opens — for him alone.png",uncategorized,png,4.1KB,4157,no
 "Assets/Resources/Standees/The unclaimed.png",uncategorized,png,16KB,15449,no
 "Assets/Resources/Standees/Three Shades of a Drowned Choir.png",uncategorized,png,5.9KB,6036,no
 "Assets/Resources/Standees/Three Voices in Harmony.png",uncategorized,png,4.0KB,4015,no
@@ -2312,6 +2354,7 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/Toller.png",uncategorized,png,4.4KB,4437,no
 "Assets/Resources/Standees/Unnamed.png",uncategorized,png,4.0KB,3996,no
 "Assets/Resources/Standees/Vaelin (an echo).png",uncategorized,png,45KB,45085,no
+"Assets/Resources/Standees/Vaelin — an echo in the Weave.png",uncategorized,png,5.9KB,5986,no
 "Assets/Resources/Standees/Vaeris.png",uncategorized,png,4.2KB,4232,no
 "Assets/Resources/Standees/Varra (a tiefling warlock).png",uncategorized,png,4.1KB,4174,no
 "Assets/Resources/Standees/Varra.png",uncategorized,png,46KB,46697,no
@@ -2334,6 +2377,8 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/Wren the Younger.png",uncategorized,png,3.9KB,3990,no
 "Assets/Resources/Standees/Wren.png",uncategorized,png,4.3KB,4347,no
 "Assets/Resources/Standees/Wrenna Alleywind.png",uncategorized,png,39KB,39402,no
+"Assets/Resources/Standees/Wrenna, cornered.png",uncategorized,png,4.0KB,4035,no
+"Assets/Resources/Standees/Wrenna, freed — make the call.png",uncategorized,png,4.0KB,3996,no
 "Assets/Resources/Standees/Wulfgar.png",uncategorized,png,4.6KB,4618,no
 "Assets/Resources/Standees/Wynn.png",uncategorized,png,4.2KB,4286,no
 "Assets/Resources/Standees/Yorrel.png",uncategorized,png,4.5KB,4603,no
@@ -2353,8 +2398,12 @@ path,category,type,size,size_bytes,lfs
 "Assets/Resources/Standees/a soul with the sound worn off.png",uncategorized,png,3.8KB,3789,no
 "Assets/Resources/Standees/a voice in the Wall.png",uncategorized,png,4.0KB,4057,no
 "Assets/Resources/Standees/a voice in the stone.png",uncategorized,png,3.7KB,3746,no
+"Assets/Resources/Standees/almshouse.deathbed_resolved.png",uncategorized,png,3.9KB,3951,no
 "Assets/Resources/Standees/an unwitnessed mile.png",uncategorized,png,4.0KB,4091,no
+"Assets/Resources/Standees/docks.ferryman_resolved.png",uncategorized,png,4.0KB,4062,no
 "Assets/Resources/Standees/little Posy.png",uncategorized,png,4.2KB,4222,no
+"Assets/Resources/Standees/market.urchin_resolved.png",uncategorized,png,4.0KB,4054,no
+"Assets/Resources/Standees/safehouse.informant_resolved.png",uncategorized,png,4.0KB,4014,no
 "Assets/Resources/Standees/six marks on the doorframe.png",uncategorized,png,5.2KB,5272,no
 "Assets/Resources/Standees/the Accuser.png",uncategorized,png,4.1KB,4186,no
 "Assets/Resources/Standees/the Arbiter.png",uncategorized,png,4.8KB,4849,no

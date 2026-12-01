@@ -44,6 +44,36 @@ EXTRAS = {
               "hue": 45, "sigil": "⚖", "zone": "engine"},
 }
 
+def _first_arg(text, start):
+    """The source of the first argument at `start`, up to the comma that ends it.
+
+    Not a regex job: a label can be a ternary, so the literal after `grid,` is only
+    one of its arms. Eight NPCs were reached through the arm a regex never saw and
+    so had no face of their own."""
+    depth, i, in_str, out = 0, start, False, []
+    while i < len(text):
+        c = text[i]
+        if in_str:
+            if c == "\\":
+                out.append(text[i:i + 2]); i += 2; continue
+            if c == '"':
+                in_str = False
+        elif c == '"':
+            in_str = True
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            if depth == 0:
+                break
+            depth -= 1
+        elif c == "," and depth == 0:
+            break
+        out.append(c); i += 1
+    return "".join(out)
+
+_MAKENPC = re.compile(r'MakeNpc\(\s*grid\s*,\s*')
+_LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
 def unity_souls():
     """NPCs that exist only in the Unity content files.
 
@@ -55,14 +85,25 @@ def unity_souls():
     classifier reads ("a tiefling warlock" → mage, "a weary dockhand" → commoner),
     and the hue is seeded off the name so each is distinct and stable."""
     out = {}
-    pat = re.compile(r'MakeNpc\(grid,\s*"([^"]+)"|displayName\s*=\s*"([^"]+)"')
+    # revealNpcLabel/resolutionNpcLabel are the personal-quest hooks: a named
+    # character placed through a field rather than a literal, so the MakeNpc scan
+    # never saw them and they had no face at all.
+    pat = re.compile(r'MakeNpc\(grid,\s*"([^"]+)"'
+                     r'|displayName\s*=\s*"([^"]+)"'
+                     r'|(?:revealNpcLabel|resolutionNpcLabel)\s*=\s*"([^"]+)"')
     for path in sorted(glob.glob(os.path.join(ROOT, "Assets", "Scripts", "**", "*.cs"), recursive=True)):
         try:
             text = open(path, encoding="utf-8", errors="replace").read()
         except OSError:
             continue
-        for groups in pat.findall(text):
-            nm = next((g for g in groups if g), "").strip()
+        names = [next((g for g in groups if g), "").strip() for groups in pat.findall(text)]
+        # Every arm of a ternary label, not just the one a regex lands on.
+        for m in _MAKENPC.finditer(text):
+            for lit in _LIT.findall(_first_arg(text, m.end())):
+                if lit.strip():
+                    names.append(lit.strip())
+        for nm in names:
+            nm = nm.strip()
             if nm and nm not in out:
                 out[nm] = {"title": nm, "zone": "unity", "sigil": "\u2022", "fill_only": True,
                            "hue": int(hashlib.md5(nm.encode()).hexdigest()[:4], 16) % 360}

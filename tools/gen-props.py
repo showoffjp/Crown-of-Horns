@@ -590,6 +590,30 @@ def p_figure():
     d.ellipse([cx - 18, neck + 58, cx + 18, neck + 84], fill=(168, 142, 118), outline=KEY, width=3)
     return img
 
+def p_pedestal():
+    """A waist-high plinth with a shallow dish on top — the Riddle Vault's ten
+    token pedestals, which had no rule and stayed placeholder cubes."""
+    img = canvas(); d = ImageDraw.Draw(img, "RGBA")
+    cx = S // 2
+    base = GROUND
+    # stepped foot
+    box(d, cx - 78, base - 30, cx + 78, base, STONE_DARK, shade(STONE, 0.92), (34, 32, 38))
+    box(d, cx - 62, base - 52, cx + 62, base - 26, STONE, STONE_LIT, STONE_DARK)
+    # column, tapering slightly inward
+    top = base - 162
+    d.polygon([(cx - 50, base - 48), (cx + 50, base - 48), (cx + 40, top), (cx - 40, top)],
+              fill=STONE, outline=KEY, width=3)
+    d.polygon([(cx - 50, base - 48), (cx - 40, top), (cx - 18, top + 2), (cx - 30, base - 48)],
+              fill=STONE_LIT)
+    for dx in (6, 24):          # fluting
+        d.line([(cx + dx, top + 10), (cx + dx + 8, base - 56)], fill=STONE_DARK, width=4)
+    # capital + a shallow dish waiting for a token
+    box(d, cx - 58, top - 22, cx + 58, top + 4, STONE, STONE_LIT, STONE_DARK)
+    d.ellipse([cx - 44, top - 40, cx + 44, top - 10], fill=shade(STONE, 1.12), outline=KEY, width=3)
+    d.ellipse([cx - 32, top - 35, cx + 32, top - 15], fill=(44, 41, 48))
+    glow(img, cx, top - 26, 56, (150, 132, 86), 90)
+    return img
+
 def p_signpost():
     """A leaning signpost with two boards — 'the Docks (waterfront)', 'the Niche'."""
     img = canvas(); d = ImageDraw.Draw(img, "RGBA")
@@ -622,6 +646,7 @@ PROPS = {
     "chest":          (p_chest,   dict(open_lid=False)),
     "figure":         (p_figure,  {}),
     "signpost":       (p_signpost, {}),
+    "pedestal":       (p_pedestal, {}),
     "chest_open":     (p_chest,   dict(open_lid=True)),
     "barrel":         (p_barrel,  {}),
     "door":           (p_door,    dict(open_door=False)),
